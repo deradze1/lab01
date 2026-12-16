@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+[ "$(git symbolic-ref --short -q HEAD)" = main ] || exit 0
+case "$(git remote get-url --push origin)" in
+  https://github.com/deradze1/lab01|https://github.com/deradze1/lab01.git|git@github.com:deradze1/lab01.git) ;;
+  *) echo "Unexpected origin - push skipped" >&2; exit 1 ;;
+esac
+python -m unittest -v && git push origin HEAD:main
